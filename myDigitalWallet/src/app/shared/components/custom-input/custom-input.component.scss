@@ -1,0 +1,51 @@
+.input-container {
+  margin-bottom: 16px;
+  text-align: left;
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 5px;
+    display: block;
+  }
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #f1f5f9;
+  border-radius: 14px;
+  padding: 12px;
+  gap: 8px;
+  transition: 0.2s;
+  border: 2px solid transparent;
+
+  ion-icon {
+    font-size: 18px;
+    color: #9ca3af;
+  }
+
+  input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 14px;
+  }
+
+  &.error {
+    border: 2px solid #ef4444;
+    background: #fee2e2;
+  }
+}
+
+.eye {
+  cursor: pointer;
+}
+
+.error-text {
+  font-size: 11px;
+  color: #ef4444;
+  margin-top: 4px;
+}

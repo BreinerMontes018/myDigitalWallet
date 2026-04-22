@@ -1,0 +1,58 @@
+<ion-header class="custom-header">
+  <div class="header-content">
+    <ion-icon name="arrow-back-outline" (click)="goHome()"></ion-icon>
+
+    <div>
+      <h2>Confirm Payment</h2>
+      <p>Secure NFC Transaction</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="payment-container">
+
+  <div class="content">
+
+    <div *ngIf="state === 'confirm'">
+
+      <h2 class="merchant">{{ merchant }}</h2>
+      <h1 class="amount">${{ amount }}</h1>
+
+      <div class="card-wrapper">
+        <app-card [card]="selectedCard" variant="compact"></app-card>
+      </div>
+
+      <div class="nfc-icon">📶</div>
+
+      <p class="hint">
+        Ready to transmit your payment securely over NFC.<br>
+        Hold your phone near the reader.
+      </p>
+
+      <ion-button class="pay-btn" expand="block" (click)="pay()">
+        CONFIRM PAYMENT
+      </ion-button>
+
+    </div>
+
+    <div *ngIf="state === 'processing'" class="processing">
+      <div class="pulse"></div>
+      <h2>Processing...</h2>
+    </div>
+
+    <div *ngIf="state === 'success'" class="success">
+
+      <div class="check">✔</div>
+
+      <h2>Payment Sent!</h2>
+      <p>${{ amount }} to {{ merchant }}</p>
+
+      <ion-button class="pay-btn" (click)="goHome()">
+        DONE
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

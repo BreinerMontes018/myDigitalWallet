@@ -1,0 +1,90 @@
+<ion-content class="profile-content" [fullscreen]="true">
+
+  <div class="profile-shell">
+
+    <div class="modal-header">
+      <div class="title-box">
+        <h2>My Profile</h2>
+        <p>Manage your personal settings</p>
+      </div>
+
+      <button class="close-btn" (click)="close()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="avatar-section">
+      <div class="avatar-ring">
+        <div class="avatar-circle">
+          <span>{{ initials }}</span>
+        </div>
+      </div>
+
+      <div class="camera-btn">
+        <ion-icon name="camera-outline"></ion-icon>
+      </div>
+    </div>
+
+    <h2 class="name">{{ fullName }}</h2>
+    <p class="subtitle">App VIP Member</p>
+
+    <div class="form">
+
+      <div class="input-card">
+        <label>First Name</label>
+        <ion-input
+          [(ngModel)]="user.firstName"
+          placeholder="First name">
+        </ion-input>
+      </div>
+
+      <div class="input-card">
+        <label>Last Name</label>
+        <ion-input
+          [(ngModel)]="user.lastName"
+          placeholder="Last name">
+        </ion-input>
+      </div>
+
+      <div class="input-card row">
+        <div class="bio-left">
+          <div class="bio-icon">
+            <ion-icon name="finger-print-outline"></ion-icon>
+          </div>
+
+          <div class="bio-text">
+            <h4>Biometrics</h4>
+            <p>Use fingerprint for quick access</p>
+          </div>
+        </div>
+
+        <ion-toggle
+          [checked]="user.biometricEnabled"
+          (ionChange)="toggleBiometric($event)">
+        </ion-toggle>
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <ion-button
+        expand="block"
+        class="save-btn"
+        (click)="save()"
+        [disabled]="loading">
+        SAVE CHANGES
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        color="danger"
+        class="logout-btn"
+        (click)="logout()">
+        LOGOUT
+      </ion-button>
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,139 @@
+.register-page {
+  --background: #f6f4fb;
+  position: relative;
+}
+
+.register-wrapper {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 22px;
+  position: relative;
+  z-index: 2;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border-radius: 28px;
+  padding: 26px 22px 24px;
+  box-shadow: 0 18px 40px rgba(122, 85, 183, 0.16);
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+  margin-bottom: 18px;
+
+  span {
+    color: #9ca3af;
+    font-weight: 600;
+    position: relative;
+  }
+
+  .active {
+    color: #7a55b7;
+  }
+
+  .active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    border-radius: 999px;
+    background: #7a55b7;
+  }
+}
+
+.title-block {
+  margin-bottom: 18px;
+
+  h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 800;
+    color: #2f2346;
+  }
+
+  p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #8a84a3;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-register {
+  --background: linear-gradient(90deg, #8764c1, #7a55b7);
+  --color: #ffffff;
+  --border-radius: 18px;
+  height: 52px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin-top: 10px;
+  box-shadow: 0 10px 20px rgba(134, 100, 193, 0.28);
+}
+
+.login-text {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: #8a84a3;
+
+  span {
+    color: #7a55b7;
+    font-weight: 700;
+    margin-left: 4px;
+  }
+}
+
+/* figuras decorativas */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: #8764c1;
+  opacity: 0.95;
+  z-index: 1;
+}
+
+.shape-top {
+  width: 170px;
+  height: 170px;
+  top: -30px;
+  right: -40px;
+  box-shadow: 0 10px 24px rgba(134, 100, 193, 0.18);
+}
+
+.shape-top-small {
+  width: 64px;
+  height: 64px;
+  top: 56px;
+  right: 136px;
+  background: #7a55b7;
+}
+
+.shape-bottom {
+  width: 115px;
+  height: 115px;
+  left: -34px;
+  bottom: 82px;
+}
+
+.shape-bottom-small {
+  width: 32px;
+  height: 32px;
+  left: 92px;
+  bottom: 144px;
+  background: #a98cdb;
+}

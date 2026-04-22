@@ -1,0 +1,43 @@
+<ion-content class="simulator">
+
+  <!-- 🔥 CONFIRM -->
+  <div *ngIf="state === 'confirm'" class="confirm">
+
+    <h2>{{ merchant }}</h2>
+    <h1>${{ amount }}</h1>
+
+    <app-card [card]="card" variant="compact"></app-card>
+
+    <div class="nfc">📡</div>
+
+    <p>Hold your phone near the reader</p>
+
+    <ion-button expand="block" (click)="confirmPayment()">
+      CONFIRM PAYMENT
+    </ion-button>
+
+  </div>
+
+  <!-- 🔄 PROCESSING -->
+  <div *ngIf="state === 'processing'" class="processing">
+
+    <div class="icon">📱</div>
+
+    <h2>Processing...</h2>
+    <p>Hold your phone near the reader</p>
+
+  </div>
+
+  <!-- ✅ SUCCESS -->
+  <div *ngIf="state === 'success'" class="success">
+
+    <div class="check">✔</div>
+
+    <h2>Payment Sent!</h2>
+    <p>${{ amount }} to {{ merchant }}</p>
+
+    <ion-button (click)="close()">DONE</ion-button>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,106 @@
+.custom-header {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  padding: 15px 20px;
+  color: white;
+  border-radius: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-content ion-icon {
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.header-content h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.header-content p {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+ion-content {
+  --background: #ffffff;
+}
+
+.content {
+  text-align: center;
+  padding: 20px;
+  padding-top: 15px;
+  background: #ffffff;
+}
+
+.merchant {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.amount {
+  font-size: 34px;
+  font-weight: bold;
+  color: #84cc16;
+  margin: 8px 0 18px;
+}
+
+.card-wrapper {
+  transform: scale(0.95);
+  margin-bottom: 15px;
+}
+
+.nfc-icon {
+  font-size: 38px;
+  color: #84cc16;
+  margin: 15px 0;
+}
+
+.hint {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.pay-btn {
+  --background: #84cc16;
+  --border-radius: 20px;
+  font-weight: bold;
+  height: 50px;
+  box-shadow: 0 8px 20px rgba(132, 204, 22, 0.4);
+}
+
+.processing {
+  margin-top: 60px;
+}
+
+.pulse {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(132, 204, 22, 0.3);
+  margin: 0 auto 20px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.success .check {
+  font-size: 60px;
+  color: #84cc16;
+  margin-top: 50px;
+}

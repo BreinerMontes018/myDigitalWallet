@@ -1,0 +1,138 @@
+.home-page {
+  --background: #f7f7fa;
+}
+
+.home-wrapper {
+  padding: 16px 18px 28px;
+}
+
+/* ICONOS ARRIBA */
+.top-icons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.bell {
+  font-size: 24px;
+  color: #111827;
+}
+
+.avatar-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(124, 58, 237, 0.25);
+
+  span {
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+  }
+}
+
+/* SALUDO */
+.welcome-block {
+  margin-bottom: 18px;
+
+  h1 {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.05;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.8px;
+  }
+
+  p {
+    margin: 10px 0 0;
+    font-size: 16px;
+    color: #9ca3af;
+    font-weight: 500;
+  }
+}
+
+/* TARJETAS */
+.card-stack {
+  position: relative;
+  height: 205px;
+  margin: 20px 0 34px;
+}
+
+.card-front {
+  position: relative;
+  z-index: 100;
+}
+
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 182px;
+  border-radius: 26px;
+  left: 0;
+  top: 0;
+  opacity: 0.9;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.VISA {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+}
+
+.MASTERCARD {
+  background: linear-gradient(135deg, #ff2d55, #ff5e3a);
+}
+
+.no-cards {
+  text-align: center;
+  margin: 24px 0;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+/* HISTORIAL */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 26px 0 14px;
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.4px;
+  }
+
+  span {
+    color: #a3e635;
+    font-weight: 800;
+    font-size: 16px;
+  }
+}
+
+.history-group {
+  margin-bottom: 16px;
+}
+
+.date-title {
+  margin: 0 0 12px 2px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: capitalize;
+}
+
+.empty-history {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 15px;
+  margin-top: 10px;
+}

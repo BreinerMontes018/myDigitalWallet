@@ -1,0 +1,100 @@
+<ion-header class="add-card-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button class="back-btn" (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Add New Card</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button class="close-btn" (click)="goHome()">
+        Close
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="add-card-page">
+
+  <div class="page-shell">
+
+    <div class="intro">
+      <h2>Link a new card</h2>
+      <p>Add your card securely to continue using your wallet.</p>
+    </div>
+
+    <div class="card-preview" [ngClass]="getCardType(card.number)">
+
+      <div class="preview-glow"></div>
+
+      <div class="preview-top">
+        <span class="type">{{ getCardType(card.number) }}</span>
+        <span class="chip"></span>
+      </div>
+
+      <div class="preview-number">
+        {{ formatPreviewNumber(card.number) }}
+      </div>
+
+      <div class="preview-bottom">
+        <div>
+          <p class="label">Cardholder</p>
+          <p class="value">{{ card.name || 'YOUR NAME' }}</p>
+        </div>
+
+        <div class="right">
+          <p class="label">Expires</p>
+          <p class="value">{{ card.expiry || 'MM/YY' }}</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="form-card">
+
+      <div class="input-group">
+        <label>Cardholder Name</label>
+        <ion-input
+          [(ngModel)]="card.name"
+          placeholder="James Smith">
+        </ion-input>
+      </div>
+
+      <div class="input-group">
+        <label>Card Number</label>
+        <ion-input
+          [(ngModel)]="card.number"
+          placeholder="XXXX XXXX XXXX XXXX"
+          (ionInput)="formatCardNumber($event)">
+        </ion-input>
+      </div>
+
+      <div class="row">
+        <div class="input-group">
+          <label>Expiry</label>
+          <ion-input
+            [(ngModel)]="card.expiry"
+            placeholder="MM/YY">
+          </ion-input>
+        </div>
+
+        <div class="input-group">
+          <label>CVC</label>
+          <ion-input
+            [(ngModel)]="card.cvc"
+            placeholder="***">
+          </ion-input>
+        </div>
+      </div>
+
+    </div>
+
+    <ion-button expand="block" class="save-btn" (click)="saveCard()">
+      ADD NEW CARD
+    </ion-button>
+
+  </div>
+
+</ion-content>

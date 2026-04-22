@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar class="dark-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="change-card-content">
+
+  <div *ngIf="loading" class="loading">
+    <ion-spinner></ion-spinner>
+  </div>
+
+  <div *ngIf="!loading && cards.length > 0" class="container">
+
+    <div class="swiper-zone">
+      <swiper-container
+        slides-per-view="1.2"
+        centered-slides="true"
+        space-between="20"
+        (slidechange)="onSlideChange($event)"
+      >
+
+        <swiper-slide *ngFor="let card of cards">
+          <div class="card-wrapper">
+            <app-card
+              [card]="card"
+              variant="default"
+              class="rotated-card">
+            </app-card>
+          </div>
+        </swiper-slide>
+
+      </swiper-container>
+    </div>
+
+    <div class="card-info" *ngIf="cards.length > 0">
+      <h2>{{ cards[activeIndex]?.name || '---' }}</h2>
+
+      <p>
+        {{ cards[activeIndex]?.type || '' }} • ****
+        {{ cards[activeIndex]?.number?.slice(-4) || '----' }}
+      </p>
+    </div>
+
+
+    <ion-button
+      expand="block"
+      class="default-btn"
+      (click)="setDefaultCard()">
+      Set as Default
+    </ion-button>
+
+  </div>
+
+</ion-content>

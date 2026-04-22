@@ -1,0 +1,97 @@
+<ion-content class="register-page">
+
+  <!-- figuras decorativas -->
+  <div class="shape shape-top"></div>
+  <div class="shape shape-top-small"></div>
+  <div class="shape shape-bottom"></div>
+  <div class="shape shape-bottom-small"></div>
+
+  <div class="register-wrapper">
+
+    <div class="register-card">
+
+      <div class="auth-tabs">
+        <span routerLink="/login">Login</span>
+        <span class="active">Register</span>
+      </div>
+
+      <div class="title-block">
+        <h1>Create account</h1>
+        <p>Set up your wallet in a few steps</p>
+      </div>
+
+      <div class="form-grid">
+        <app-custom-input
+          label="First name"
+          icon="person-outline"
+          placeholder="Breiner"
+          [value]="user.firstName"
+          (valueChange)="user.firstName = $event">
+        </app-custom-input>
+
+        <app-custom-input
+          label="Last name"
+          icon="person-outline"
+          placeholder="Montes"
+          [value]="user.lastName"
+          (valueChange)="user.lastName = $event">
+        </app-custom-input>
+      </div>
+
+      <div class="form-grid">
+        <app-custom-input
+          label="Doc type"
+          icon="card-outline"
+          placeholder="CC"
+          [value]="user.docType"
+          (valueChange)="user.docType = $event">
+        </app-custom-input>
+
+        <app-custom-input
+          label="Doc number"
+          icon="document-text-outline"
+          placeholder="123456789"
+          [value]="user.docNumber"
+          (valueChange)="user.docNumber = $event">
+        </app-custom-input>
+      </div>
+
+      <app-custom-input
+        label="Country"
+        icon="earth-outline"
+        placeholder="Colombia"
+        [value]="user.country"
+        (valueChange)="user.country = $event">
+      </app-custom-input>
+
+      <app-custom-input
+        label="Email"
+        icon="mail-outline"
+        placeholder="correo@gmail.com"
+        [value]="user.email"
+        (valueChange)="user.email = $event">
+      </app-custom-input>
+
+      <app-custom-input
+        label="Password"
+        type="password"
+        icon="lock-closed-outline"
+        placeholder="********"
+        [value]="user.password"
+        (valueChange)="user.password = $event">
+      </app-custom-input>
+
+      <ion-button expand="block" class="btn-register" (click)="register()">
+        Register
+      </ion-button>
+
+      <p class="login-text">
+        Already have an account?
+        <span routerLink="/login">Login</span>
+      </p>
+
+    </div>
+
+  </div>
+
+</ion-content>

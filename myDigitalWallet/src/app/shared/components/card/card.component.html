@@ -1,0 +1,37 @@
+<div
+  class="card"
+  [ngClass]="[card?.type || 'DEFAULT', variant]"
+  [class.inactive]="!isActive"
+>
+  <div class="card-glow"></div>
+  <div class="card-circle"></div>
+
+  <div class="card-top">
+    <div class="brand-chip">
+      <span class="brand">{{ card?.type || 'CARD' }}</span>
+    </div>
+
+    <div class="card-number">
+      •••• •••• •••• {{ card?.number?.slice(-4) || '0000' }}
+    </div>
+  </div>
+
+  <div class="card-middle">
+    <div class="info-block">
+      <p class="label">Card Type</p>
+      <p class="value">{{ card?.type || 'Card' }}</p>
+    </div>
+
+    <div class="info-block right">
+      <p class="label">Exp. Date</p>
+      <p class="value">{{ card?.expiry || '00/00' }}</p>
+    </div>
+  </div>
+
+  <div class="card-bottom">
+    <div class="info-block">
+      <p class="label">Name</p>
+      <p class="value">{{ card?.name || 'User' }}</p>
+    </div>
+  </div>
+</div>

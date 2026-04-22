@@ -1,0 +1,19 @@
+<div class="balance-card">
+
+  <div class="balance-top">
+    <div>
+      <p>Total Balance</p>
+      <h1 *ngIf="showBalance">${{ balance | number:'1.0-2' }}</h1>
+      <h1 *ngIf="!showBalance">••••••</h1>
+    </div>
+
+    <button class="eye-btn" (click)="toggle()">
+      <ion-icon [name]="showBalance ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+    </button>
+  </div>
+
+  <div class="balance-footer">
+    <span>Available in your wallet</span>
+  </div>
+
+</div>

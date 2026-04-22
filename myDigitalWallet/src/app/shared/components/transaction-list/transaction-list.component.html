@@ -1,0 +1,16 @@
+<div class="history">
+
+  <div class="header">
+    <h3>Card History</h3>
+  </div>
+
+  <div *ngIf="transactions.length === 0">
+    <p>No transactions available.</p>
+  </div>
+
+  <app-transaction-item
+    *ngFor="let tx of transactions"
+    [transaction]="tx">
+  </app-transaction-item>
+
+</div>

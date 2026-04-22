@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "428262645736",
+    "project_id": "mydigitalwallet-811fa",
+    "storage_bucket": "mydigitalwallet-811fa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:428262645736:android:a43f7d3861d30e1b88ce5d",
+        "android_client_info": {
+          "package_name": "app.my.wallet"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "428262645736-bi488nbr348c62rjvapkd1iav2ek1asc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.my.wallet",
+            "certificate_hash": "cb43f0d32f757acc8e5f2edb69102b5578698c0e"
+          }
+        },
+        {
+          "client_id": "428262645736-f2oqii355anviu55fjtcvr7rie9dolt2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNe4AISEemn9NuUML4GfIhGq40T4Lp26I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "428262645736-f2oqii355anviu55fjtcvr7rie9dolt2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

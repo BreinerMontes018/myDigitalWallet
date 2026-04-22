@@ -1,0 +1,40 @@
+<div
+  class="tx-item"
+  (mousedown)="startPress()"
+  (mouseup)="endPress()"
+  (mouseleave)="endPress()"
+  (touchstart)="startPress()"
+  (touchend)="endPress()"
+>
+  <div class="tx-left">
+    <div class="tx-icon">🏢</div>
+
+    <div class="tx-info">
+      <h3>{{ transaction.merchant }}</h3>
+      <p>{{ formatTime(transaction.createdAt) }}</p>
+    </div>
+  </div>
+
+  <div class="tx-right">
+    <div class="amount-box">
+      <span class="amount">${{ transaction.amount | number:'1.0-2' }}</span>
+      <span class="emoji" *ngIf="transaction.emoji">{{ transaction.emoji }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="emoji-picker-overlay" *ngIf="showPicker" (click)="closePicker()">
+  <div class="emoji-picker-box" (click)="$event.stopPropagation()">
+    <emoji-mart
+      title="Pick your emoji"
+      emoji="point_up"
+      [showPreview]="false"
+      [enableSearch]="false"
+      [perLine]="8"
+      [emojiSize]="24"
+      color="#7c3aed"
+      set="apple"
+      (emojiClick)="onEmojiClick($event)">
+    </emoji-mart>
+  </div>
+</div>

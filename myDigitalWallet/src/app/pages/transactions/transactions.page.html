@@ -1,0 +1,54 @@
+<ion-header class="transactions-header">
+  <ion-toolbar>
+    <ion-title>Total Expenses</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button class="close-btn" routerLink="/home">
+        Close
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="transactions-page">
+
+  <div class="page-shell">
+
+   <div class="card-filter-box" *ngIf="selectedCard" (click)="openCardSelector()">
+  <p class="filter-label">Choose Account / Card</p>
+
+  <div class="selected-card-preview">
+    <span>{{ selectedCard.type }}</span>
+    <span>•••• {{ getCardLast4(selectedCard) }}</span>
+  </div>
+</div>
+
+    <div class="summary-card">
+      <p>Total Spend</p>
+      <h1>${{ total.toFixed(2) }}</h1>
+      <span>{{ filtered.length }} transaction(s)</span>
+    </div>
+
+    <div class="calendar-wrap">
+      <app-calendar (dateChange)="filterByDate($event)"></app-calendar>
+    </div>
+
+    <div class="transactions-list" *ngIf="filtered.length > 0">
+      <app-transaction-item
+        *ngFor="let tx of filtered"
+        [transaction]="tx"
+        (emojiSelected)="onEmojiSelected($event)">
+      </app-transaction-item>
+    </div>
+
+    <div *ngIf="filtered.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <ion-icon name="calendar-clear-outline"></ion-icon>
+      </div>
+      <h3>No transactions</h3>
+      <p>No hay transacciones para esta tarjeta en esta fecha</p>
+    </div>
+
+  </div>
+
+</ion-content>

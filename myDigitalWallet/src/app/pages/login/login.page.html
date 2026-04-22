@@ -1,0 +1,70 @@
+<ion-content class="login-page">
+
+  <div class="login-wrapper">
+
+    <div class="login-card">
+
+      <div class="auth-tabs">
+        <span class="active">Login</span>
+        <span routerLink="/register">Register</span>
+      </div>
+
+      <div class="title-block">
+        <h1>Welcome back</h1>
+        <p>Enter your account securely</p>
+      </div>
+
+      <div class="form-block">
+        <app-custom-input
+          label="Email"
+          icon="mail-outline"
+          placeholder="correo@gmail.com"
+          [value]="email"
+          (valueChange)="email = $event">
+        </app-custom-input>
+
+        <app-custom-input
+          label="Password"
+          type="password"
+          icon="lock-closed-outline"
+          placeholder="********"
+          [value]="password"
+          (valueChange)="password = $event">
+        </app-custom-input>
+
+        <div class="forgot-row">
+          <span>Forgot password?</span>
+        </div>
+
+        <ion-button expand="block" class="btn-login" (click)="login()">
+          Login
+        </ion-button>
+      </div>
+
+      <div class="divider">
+        <span>or continue with</span>
+      </div>
+
+      <ion-button expand="block" fill="clear" class="btn-google" (click)="loginGoogle()">
+        <ion-icon name="logo-google"></ion-icon>
+        <span>Google</span>
+      </ion-button>
+
+      <p class="register-text">
+        Don’t have an account?
+        <span routerLink="/register">Register</span>
+      </p>
+
+      <div
+        class="biometric-box"
+        *ngIf="canUseBiometric"
+        (click)="loginWithBiometric()">
+        <ion-icon name="finger-print-outline"></ion-icon>
+        <span>Enter with biometrics</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

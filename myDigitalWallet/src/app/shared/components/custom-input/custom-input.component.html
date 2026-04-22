@@ -1,0 +1,24 @@
+<div class="input-container">
+
+  <label *ngIf="label">{{ label }}</label>
+
+  <div class="input-wrapper">
+
+    <ion-icon *ngIf="icon" [name]="icon"></ion-icon>
+
+    <input
+      [type]="type === 'password' && !showPassword ? 'password' : 'text'"
+      [placeholder]="placeholder"
+      [ngModel]="value"
+      (ngModelChange)="onInputChange($event)"
+    />
+
+    <ion-icon
+      *ngIf="type === 'password'"
+      [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+      (click)="togglePassword()">
+    </ion-icon>
+
+  </div>
+
+</div>

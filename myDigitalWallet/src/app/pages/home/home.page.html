@@ -1,0 +1,69 @@
+<ion-content class="home-page">
+
+  <app-skeleton-loading *ngIf="loading"></app-skeleton-loading>
+
+  <div *ngIf="!loading" class="home-wrapper">
+
+    <div class="top-icons">
+      <ion-icon name="notifications-outline" class="bell"></ion-icon>
+
+      <div class="avatar-btn" (click)="openProfile()">
+        <span>{{ userName.charAt(0) | uppercase }}</span>
+      </div>
+    </div>
+
+    <div class="welcome-block">
+      <h1>Hello {{ userName }}!</h1>
+      <p>Let’s save your money.</p>
+    </div>
+
+    <div *ngIf="cards.length > 0" class="card-stack">
+
+      <div
+        *ngFor="let card of cards.slice(1); let i = index"
+        class="card-back"
+        [ngClass]="card.type"
+        [style.transform]="'translateY(' + (-10 - (i * 6)) + 'px)'"
+        [style.zIndex]="1 + i">
+      </div>
+
+      <div class="card-front">
+        <app-card [card]="cards[0]" variant="compact"></app-card>
+      </div>
+    </div>
+
+    <div *ngIf="cards.length === 0" class="no-cards">
+      <p>No tienes tarjetas aún</p>
+    </div>
+
+    <app-quick-actions
+      (add)="goToAddCard()"
+      (change)="goToChangeCard()"
+      (pay)="goToPayment()">
+    </app-quick-actions>
+
+    <div class="history-header">
+      <h2>Card History</h2>
+      <span (click)="goToTransactions()">View All</span>
+    </div>
+
+    <div *ngIf="(groupedTransactions | keyvalue).length === 0" class="empty-history">
+      No transactions with this selected card.
+    </div>
+
+    <div *ngFor="let group of groupedTransactions | keyvalue" class="history-group">
+
+      <h3 class="date-title">
+        {{ group.key }}
+      </h3>
+
+      <app-transaction-item
+        *ngFor="let tx of group.value"
+        [transaction]="tx">
+      </app-transaction-item>
+
+    </div>
+
+  </div>
+
+</ion-content>
